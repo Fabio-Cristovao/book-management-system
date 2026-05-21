@@ -1,0 +1,69 @@
+<section class="rounded-lg border border-slate-200 bg-white p-5 shadow-sm ring-1 ring-orange-100/70 sm:p-6">
+  <div class="grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+    <label class="space-y-2">
+      <span class="text-sm font-medium text-slate-700">Title</span>
+      <input
+        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+        type="text"
+        [(ngModel)]="bookTitle"
+        name="title"
+        placeholder="Clean Code"
+      >
+    </label>
+
+    <label class="space-y-2">
+      <span class="text-sm font-medium text-slate-700">Author</span>
+      <input
+        class="w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20"
+        type="text"
+        [(ngModel)]="bookAuthor"
+        name="author"
+        placeholder="Robert C. Martin"
+      >
+    </label>
+
+    <button
+      class="inline-flex h-11 items-center justify-center rounded-md bg-orange-600 px-5 text-sm font-semibold text-white transition hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+      type="button"
+      (click)="addBook()"
+    >
+      Add Book
+    </button>
+  </div>
+</section>
+
+<section class="space-y-4">
+  <div class="flex items-center justify-between gap-4">
+    <h2 class="text-lg font-semibold text-slate-950">Saved books</h2>
+    <span class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1 text-sm font-medium text-orange-700">
+      {{ getBooks().length }} total
+    </span>
+  </div>
+
+  <div
+    *ngIf="getBooks().length === 0"
+    class="rounded-lg border border-dashed border-orange-200 bg-orange-50/40 px-5 py-10 text-center text-slate-500"
+  >
+    No books saved yet.
+  </div>
+
+  <ul class="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white shadow-sm ring-1 ring-orange-100/70" *ngIf="getBooks().length > 0">
+    <li
+      class="flex items-center justify-between gap-4 px-4 py-3"
+      *ngFor="let book of getBooks(); let i = index"
+    >
+      <div class="min-w-0">
+        <p class="truncate text-base font-semibold text-slate-950">{{ book.title }}</p>
+        <p class="mt-1 text-sm text-slate-600">by {{ book.author }}</p>
+      </div>
+
+      <button
+        class="inline-flex h-9 shrink-0 items-center justify-center rounded-md bg-red-600 px-4 text-sm font-semibold text-white transition hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+        type="button"
+        (click)="removeBooks(i)"
+      >
+        Remove
+      </button>
+    </li>
+  </ul>
+</section>
